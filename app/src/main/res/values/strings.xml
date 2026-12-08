@@ -1,0 +1,124 @@
+<resources>
+    <string name="app_name">NearNest</string>
+    <string name="status_offline_ready">Offline ready</string>
+    <string name="status_offline_ready_badge">Offline Ready</string>
+    <string name="status_offline_ready_wide">Offline ready · Works without net</string>
+    <string name="role_renter">Renter</string>
+    <string name="role_landlord">Landlord</string>
+    <string name="action_list_short">+ List</string>
+    <string name="action_list_full">List a house</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_houses">Houses</string>
+    <string name="nav_tracker">Tracker</string>
+    <string name="nav_area_packs">Area packs</string>
+    <string name="nav_landlord">Landlord</string>
+
+    <!-- House Listings -->
+    <string name="landlord_banner_title">Landlord offline mode</string>
+    <string name="landlord_banner_subtitle">Pin a house location anywhere; syncs when online.</string>
+    <string name="landlord_banner_cta">Pin house</string>
+    <string name="search_houses_placeholder">Search area, street, or pin...</string>
+    <string name="filter_all_cached">All cached (%1$d)</string>
+    <string name="tracking_prefix">Tracking: %1$s</string>
+    <string name="gps_accuracy_format">GPS ±%1$dm</string>
+    <string name="gps_lock_format">GPS Lock ±%1$dm · %2$s</string>
+    <string name="listings_heading">Cached houses nearby</string>
+    <string name="listings_count_single">1 house</string>
+    <string name="listings_count_plural">%1$d houses</string>
+    <string name="pin_prefix">Pin: %1$s</string>
+    <string name="action_track_pin">Track pin</string>
+    <string name="action_tracking">Tracking</string>
+    <string name="action_details">Details</string>
+    <string name="action_open_map">Open map</string>
+    <string name="empty_listings_title">No cached houses match</string>
+    <string name="empty_listings_subtitle">Try clearing your search, switching area packs, or downloading more neighborhoods.</string>
+    <string name="action_reset_filters">Reset filters</string>
+
+    <!-- Filter Sheet -->
+    <string name="filter_sheet_title">Filter cached houses</string>
+    <string name="filter_saved_only">Saved offline bookmarks only</string>
+    <string name="filter_sort_label">Sort by</string>
+    <string name="sort_distance">Nearest pin</string>
+    <string name="sort_price_low">Lowest rent</string>
+    <string name="sort_price_high">Highest rent</string>
+    <string name="sort_beds">Most bedrooms</string>
+    <string name="filter_apply">Done</string>
+
+    <!-- House Detail -->
+    <string name="detail_back_houses">Houses</string>
+    <string name="detail_track_pin_offline">Track pin offline</string>
+    <string name="detail_cached_heading">Cached house details</string>
+    <string name="detail_landlord_label">Landlord (cached offline)</string>
+    <string name="detail_call_sms">Call / SMS</string>
+    <string name="detail_saved_toast">Saved offline for quick access</string>
+    <string name="detail_unsaved_toast">Removed from saved bookmarks</string>
+    <string name="contact_dialog_title">Contact %1$s</string>
+    <string name="contact_dialog_call">Dial phone</string>
+    <string name="contact_dialog_sms">Send SMS</string>
+    <string name="contact_dialog_copy">Copy number</string>
+    <string name="contact_copied_toast">Phone number copied</string>
+    <string name="contact_offline_note">Uses cellular voice or SMS—no mobile internet needed.</string>
+
+    <!-- Offline Map / Tracker -->
+    <string name="map_heading">Offline route map</string>
+    <string name="map_pack_subtitle">Pack: %1$s · %2$s MB · 0 KB/s</string>
+    <string name="map_route_steps_heading">Offline route steps</string>
+    <string name="map_cached_locally">Cached locally</string>
+    <string name="map_recenter_cd">Recenter GPS position</string>
+    <string name="map_legend_gps">● Your GPS</string>
+    <string name="map_legend_route">--- Offline route</string>
+    <string name="map_gps_updated">GPS position locked (±%1$dm)</string>
+    <string name="map_gps_fallback">Recentered on cached area origin</string>
+
+    <!-- Offline Area Packs -->
+    <string name="packs_heading">Offline area packs</string>
+    <string name="packs_device_storage">Device storage</string>
+    <string name="packs_storage_value">%1$.1f MB / 250 MB</string>
+    <string name="packs_storage_caption">%1$d houses, photos, and GPS pins cached for zero-internet use.</string>
+    <string name="packs_search_placeholder">Find neighborhood or district...</string>
+    <string name="packs_saved_heading">Saved on device</string>
+    <string name="packs_ready_count">%1$d ready</string>
+    <string name="packs_available_heading">Available to cache</string>
+    <string name="packs_regions_count_single">1 region</string>
+    <string name="packs_regions_count_plural">%1$d regions</string>
+    <string name="packs_action_update">Update</string>
+    <string name="packs_action_updating">Syncing…</string>
+    <string name="packs_action_download">Download</string>
+    <string name="packs_action_downloading">Caching…</string>
+    <string name="packs_action_cached">Cached</string>
+    <string name="packs_remove_title">Remove offline pack?</string>
+    <string name="packs_remove_body">Removes %1$s (%2$.1f MB) from local device storage. You can download it again anytime.</string>
+    <string name="packs_action_remove">Remove</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Landlord Offline Pin & Listing -->
+    <string name="landlord_heading">Pin a rental house</string>
+    <string name="landlord_subtitle">Save house details and GPS coordinates offline. Listings sync automatically when you reconnect.</string>
+    <string name="landlord_tap_map_hint">Tap map to adjust pin</string>
+    <string name="landlord_use_gps">Use GPS</string>
+    <string name="landlord_label_name">House name</string>
+    <string name="landlord_label_rent">Monthly rent ($)</string>
+    <string name="landlord_label_beds">Bedrooms</string>
+    <string name="landlord_label_notes">Offline arrival notes</string>
+    <string name="landlord_save_offline">Save house offline</string>
+    <string name="landlord_queue_heading">Saved locally (sync queue)</string>
+    <string name="landlord_queue_count">%1$d queued</string>
+    <string name="landlord_badge_queued">Queued</string>
+    <string name="landlord_saved_toast">Saved \"%1$s\" to local sync queue</string>
+    <string name="landlord_error_name">Please enter a house name</string>
+    <string name="landlord_error_rent">Enter a valid monthly rent</string>
+    <string name="landlord_delete_queued">Remove from queue</string>
+    <string name="landlord_track_queued">Track on map</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_brand_logo">NearNest logo</string>
+    <string name="cd_filter_listings">Filter listings</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_save_house_offline">Save house offline</string>
+    <string name="cd_unsave_house_offline">Remove house from saved offline</string>
+    <string name="cd_toggle_role">Switch between Renter and Landlord mode</string>
+    <string name="cd_house_photo">%1$s exterior</string>
+    <string name="cd_offline_map">Interactive offline street map with house pins and walking route</string>
+    <string name="cd_pin_dropper">Interactive grid to tap or drag house GPS pin</string>
+</resources>

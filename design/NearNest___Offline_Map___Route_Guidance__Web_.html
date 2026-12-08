@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NearNest — Offline Map &amp; Route Guidance (Web)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e3b4c346fe30dd5d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C88A2B',
+        'offline-ready': '#1B5E3F',
+        'offline-ready-container': '#E2F2E9',
+        'on-offline-ready-container': '#103D27',
+        'light-primary': '#15333C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4A53',
+        'light-on-primary-container': '#9AB9C3',
+        'light-secondary': '#835400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFB957',
+        'light-on-secondary-container': '#734A00',
+        'light-tertiary': '#442915',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5D3F29',
+        'light-on-tertiary-container': '#D5AB8F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#E9E8E5',
+        'light-surface-container-highest': '#E3E2DF',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DEE3E6',
+        'light-on-surface-variant': '#42484A',
+        'light-outline': '#72787B',
+        'light-outline-variant': '#C1C7CA',
+        'light-inverse-surface': '#2F312F',
+        'light-inverse-on-surface': '#F2F1EE',
+        'light-inverse-primary': '#ADCBD6',
+        'dark-primary': '#ADCBD6',
+        'dark-on-primary': '#16343D',
+        'dark-primary-container': '#2D4A53',
+        'dark-on-primary-container': '#9AB9C3',
+        'dark-secondary': '#FFB957',
+        'dark-on-secondary': '#452B00',
+        'dark-secondary-container': '#9E6600',
+        'dark-on-secondary-container': '#FFF7F1',
+        'dark-tertiary': '#E9BEA1',
+        'dark-on-tertiary': '#452A16',
+        'dark-tertiary-container': '#5D3F29',
+        'dark-on-tertiary-container': '#D5AB8F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E3E2DF',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383938',
+        'dark-surface-container-lowest': '#0D0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A29',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E3E2DF',
+        'dark-surface-variant': '#42484A',
+        'dark-on-surface-variant': '#C1C7CA',
+        'dark-outline': '#8B9294',
+        'dark-outline-variant': '#42484A',
+        'dark-inverse-surface': '#E3E2DF',
+        'dark-inverse-on-surface': '#2F312F',
+        'dark-inverse-primary': '#46636C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Recursive:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+    <!-- Top Desktop Shell Header (Shell Parity with Web Listings) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-xl">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#listings" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pin_drop</span>
+            </div>
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">NearNest</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+            <a href="#listings" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-gutter-xs" data-design-text-token="label-lg">Houses</a>
+            <a href="#tracker" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs" data-design-text-token="label-lg">Location tracker</a>
+            <a href="#packs" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-gutter-xs" data-design-text-token="label-lg">Area packs</a>
+            <a href="#landlord" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-gutter-xs" data-design-text-token="label-lg">Landlord pins</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-offline-ready-container text-on-offline-ready-container border border-offline-ready font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">offline_pin</span>
+            Offline ready · Works without net
+          </span>
+
+          <button id="role-toggle-map-web" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
+            <span id="role-label-map-web" data-design-text-token="label-md">Mode: Renter</span>
+          </button>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">List a house</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-xl py-section flex flex-col gap-gutter-xl">
+      <!-- Page Title & Offline Status -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">Offline map &amp; route guidance</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Navigate to any cached rental house using local vector tiles and device GPS—zero mobile data required.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">
+            Oakridge &amp; Riverbend · 24.0 MB
+          </span>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-offline-ready-container text-on-offline-ready-container border border-offline-ready font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+            GPS Lock ±4m
+          </span>
+        </div>
+      </section>
+
+      <!-- 12-Column Split: 8-Col Interactive Vector Map + 4-Col Route Guidance Panel -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+        <!-- Left 8 Cols: Interactive Offline Vector Map -->
+        <div class="lg:col-span-8 rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex flex-col">
+          <div class="px-gutter-lg py-gutter-md bg-light-surface-container-lowest border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">explore</span>
+              <span id="compass-bearing-web" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">Bearing: 042° NE</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-md">Recenter GPS</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="relative min-h-[480px] flex-1 bg-light-surface-container">
+            <svg viewBox="0 0 760 480" class="w-full h-full" role="img" aria-label="Offline area vector map with house pins and route line">
+              <!-- Ground & Contour -->
+              <rect x="0" y="0" width="760" height="480" class="fill-light-surface-container-low"></rect>
+              <path d="M 0 365 Q 220 320 440 380 T 760 350 L 760 480 L 0 480 Z" class="fill-light-surface-variant"></path>
+              <rect x="56" y="48" width="180" height="110" rx="6" class="fill-offline-ready-container opacity-70"></rect>
+
+              <!-- Street Grid -->
+              <g class="stroke-light-outline-variant" stroke-width="3" fill="none">
+                <line x1="0" y1="190" x2="760" y2="190"></line>
+                <line x1="0" y1="305" x2="760" y2="305"></line>
+                <line x1="280" y1="0" x2="280" y2="480"></line>
+                <line x1="540" y1="0" x2="540" y2="480"></line>
+                <line x1="145" y1="190" x2="145" y2="480"></line>
+              </g>
+
+              <!-- Active Route Line -->
+              <path id="map-route-web" d="M 280 305 L 280 190 L 540 190 L 540 115" class="stroke-light-secondary" stroke-width="5" stroke-dasharray="10 6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+
+              <!-- User GPS Position -->
+              <g transform="translate(280, 305)">
+                <circle r="22" class="fill-light-primary opacity-20"></circle>
+                <circle r="9" class="fill-light-primary stroke-light-on-primary" stroke-width="2.5"></circle>
+              </g>
+            </svg>
+
+            <!-- Clickable House Pins -->
+            <button type="button" data-pin="cedar" class="map-pin-web absolute top-20 right-44 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-secondary text-light-on-secondary border border-light-on-secondary font-mono text-mono-md tabular-nums">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">home</span>
+              <span data-design-text-token="mono-md">Cedar Porch · $1,450</span>
+            </button>
+
+            <button type="button" data-pin="maple" class="map-pin-web absolute top-44 left-24 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-mono text-mono-md tabular-nums hover:border-light-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">home</span>
+              <span data-design-text-token="mono-md">Maple Duplex · $1,820</span>
+            </button>
+
+            <button type="button" data-pin="riverbend" class="map-pin-web absolute bottom-16 right-40 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-mono text-mono-md tabular-nums hover:border-light-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">home</span>
+              <span data-design-text-token="mono-md">Riverbend · $1,590</span>
+            </button>
+
+            <!-- Map Legend -->
+            <div class="absolute bottom-gutter-md left-gutter-md px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center gap-gutter-md">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">● Your GPS</span>
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">--- Offline route</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Selected House Card & Turn-by-Turn Guidance -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+          <article class="rounded bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+            <img id="selected-img-web" src="https://lh3.googleusercontent.com/aida/ALJJyrBFGeHZ9v2UU_py7aP5clzQNGNpOUNqXBr2DSy419yMDqe4tKPAOp2CDTeNvsSK1lySvLKtLpU31A4YD9V5mIatf6vTR-fuACZL9KzafWmE1RoktqtPLv5Xs3tuf5h9ZrII8g0CH3PzmjBEz1Jy7eKe7HvqfUitkUEXbThD9wpHRd_P7NEErFhFNnVCVBKukj9qXsxdt297a2tj33Nd7XsBJbtmhNjVxZUTw9SNk9xx0GnAiWmJduAxsuISQtVL" alt="Selected rental house" class="w-full h-44 object-cover bg-light-surface-container" data-stitch-original-src="342c428c51486005===../../images/house_cedar_cottage.jpg">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <h2 id="selected-title-web" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cedar Porch Cottage</h2>
+                <span id="selected-price-web" class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">$1,450/mo</span>
+              </div>
+              <p id="selected-meta-web" class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">0.4 km NE · 5 min walk</p>
+              <p id="selected-coords-web" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Pin: 37.7781° N, 122.4162° W</p>
+            </div>
+          </article>
+
+          <section class="flex-1 rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Turn-by-turn guidance</h3>
+                <span class="font-label text-label-sm text-offline-ready" data-design-text-token="label-sm">Offline</span>
+              </div>
+
+              <ol id="route-steps-web" class="flex flex-col gap-gutter-sm">
+                <li class="flex items-start gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">straight</span>
+                  <div class="flex-1 flex items-baseline justify-between gap-gutter-sm">
+                    <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Head north on Alder St</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">180 m</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">turn_right</span>
+                  <div class="flex-1 flex items-baseline justify-between gap-gutter-sm">
+                    <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Turn right onto Cedar Lane</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">210 m</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-secondary shrink-0" aria-hidden="true">pin_drop</span>
+                  <div class="flex-1 flex items-baseline justify-between gap-gutter-sm">
+                    <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Arrive at Cedar Porch Cottage</span>
+                    <span class="font-mono text-mono-sm text-light-secondary tabular-nums shrink-0" data-design-text-token="mono-sm">Pin</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">navigation</span>
+              <span data-design-text-token="label-lg">Start offline guidance</span>
+            </button>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="342c428c51486005===../../images/house_cedar_cottage.jpg|||b0e407241a4a973e===../../images/house_maple_duplex.jpg|||14cbeab702dedb00===../../images/house_riverbend_bungalow.jpg">
+    (function () {
+      const pins = {
+        cedar: {
+          title: 'Cedar Porch Cottage',
+          price: '$1,450/mo',
+          meta: '0.4 km NE · 5 min walk',
+          coords: 'Pin: 37.7781° N, 122.4162° W',
+          bearing: 'Bearing: 042° NE',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBFGeHZ9v2UU_py7aP5clzQNGNpOUNqXBr2DSy419yMDqe4tKPAOp2CDTeNvsSK1lySvLKtLpU31A4YD9V5mIatf6vTR-fuACZL9KzafWmE1RoktqtPLv5Xs3tuf5h9ZrII8g0CH3PzmjBEz1Jy7eKe7HvqfUitkUEXbThD9wpHRd_P7NEErFhFNnVCVBKukj9qXsxdt297a2tj33Nd7XsBJbtmhNjVxZUTw9SNk9xx0GnAiWmJduAxsuISQtVL',
+          path: 'M 280 305 L 280 190 L 540 190 L 540 115',
+          steps: [
+            ['straight', 'Head north on Alder St', '180 m'],
+            ['turn_right', 'Turn right onto Cedar Lane', '210 m'],
+            ['pin_drop', 'Arrive at Cedar Porch Cottage', 'Pin']
+          ]
+        },
+        maple: {
+          title: 'Maple Lane Duplex',
+          price: '$1,820/mo',
+          meta: '1.2 km W · 14 min walk',
+          coords: 'Pin: 37.7714° N, 122.4310° W',
+          bearing: 'Bearing: 278° W',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCGjRbdQ5XJHVuEg7WSMvCk0QVNLSi619GL2fhJd6VWiAWzRFGu-mqmg8PvXRaNZEP-1Qs0qgzKj2VJKYff4LJV1XUO-s-jdiHvt1zWUIgCpfOzlxpEe0AXcRAGaOTAQnob5SJeA5RCr1oLujGPFdDgwxyPnTPM4Dvo9wULrPLcGPUW37dlIE5oqL0r4DtWHrdtpwPHCpSMfXk1HgzWWsYTOPvkFgOGwF-9nGBEfinorm3itZn2dnZfeWl67kU',
+          path: 'M 280 305 L 280 190 L 145 190',
+          steps: [
+            ['straight', 'Head north on Alder St', '420 m'],
+            ['turn_left', 'Turn left onto Maple Ave', '780 m'],
+            ['pin_drop', 'Arrive at Maple Lane Duplex', 'Pin']
+          ]
+        },
+        riverbend: {
+          title: 'Riverbend Sunlit Bungalow',
+          price: '$1,590/mo',
+          meta: '2.1 km SE · 24 min walk',
+          coords: 'Pin: 37.7632° N, 122.4045° W',
+          bearing: 'Bearing: 134° SE',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDJIhDRwBG-W2fzl830KC2-TbCwrITfOhkxkqfOXpIMspul4rN5B3yMYcpwQRC4tJCRsQsOXamcZSD1sy1oFW_uBqx-iy5mKZtxS9WPbMuVMyjmLlgJwoGK_FHZwJl7ouSd3_9rIo3AtPpn8cNevQTVAGawI7x_llY9ED9A42WP5pvP0js1pU_jUjXIsLG9fy1lBCJzQhsH4MpIhvoPXdAYE7lwjPqoN-7Z2x8g2vqOQPceNCyOlgERGQ2ZUWAyW1RCtSk',
+          path: 'M 280 305 L 540 305 L 540 390',
+          steps: [
+            ['turn_right', 'Head east on Creek Rd', '1.3 km'],
+            ['turn_right', 'Turn south onto Riverbend Way', '800 m'],
+            ['pin_drop', 'Arrive at Riverbend Bungalow', 'Pin']
+          ]
+        }
+      };
+
+      const roleToggle = document.getElementById('role-toggle-map-web');
+      const roleLabel = document.getElementById('role-label-map-web');
+      let isLandlord = false;
+      if (roleToggle) {
+        roleToggle.addEventListener('click', function () {
+          isLandlord = !isLandlord;
+          roleLabel.textContent = isLandlord ? 'Mode: Landlord' : 'Mode: Renter';
+        });
+      }
+
+      document.querySelectorAll('.map-pin-web').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const data = pins[btn.dataset.pin];
+          if (!data) return;
+          document.getElementById('selected-title-web').textContent = data.title;
+          document.getElementById('selected-price-web').textContent = data.price;
+          document.getElementById('selected-meta-web').textContent = data.meta;
+          document.getElementById('selected-coords-web').textContent = data.coords;
+          document.getElementById('compass-bearing-web').textContent = data.bearing;
+          document.getElementById('selected-img-web').src = data.img;
+          document.getElementById('map-route-web').setAttribute('d', data.path);
+
+          document.querySelectorAll('.map-pin-web').forEach(function (p) {
+            const active = p === btn;
+            p.classList.toggle('bg-light-secondary', active);
+            p.classList.toggle('text-light-on-secondary', active);
+            p.classList.toggle('bg-light-surface-container-lowest', !active);
+            p.classList.toggle('text-light-on-surface', !active);
+          });
+
+          const list = document.getElementById('route-steps-web');
+          list.innerHTML = data.steps.map(function (s, idx) {
+            const border = idx < data.steps.length - 1 ? ' pb-gutter-sm border-b border-light-outline-variant' : '';
+            const iconColor = idx === data.steps.length - 1 ? 'text-light-secondary' : 'text-light-primary';
+            return '<li class="flex items-start gap-gutter-sm' + border + '">' +
+              '<span class="material-symbols-outlined text-[18px] ' + iconColor + ' shrink-0" aria-hidden="true">' + s[0] + '</span>' +
+              '<div class="flex-1 flex items-baseline justify-between gap-gutter-sm">' +
+              '<span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">' + s[1] + '</span>' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">' + s[2] + '</span>' +
+              '</div></li>';
+          }).join('');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "NearNest",
+  "description": "Offline-ready rental house finder and GPS pin tracker with local area packs, route guidance, and landlord offline listing queue.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

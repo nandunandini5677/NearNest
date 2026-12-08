@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NearNest — Landlord Offline Pin &amp; Listing (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e3b4c346fe30dd5d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C88A2B',
+        'offline-ready': '#1B5E3F',
+        'offline-ready-container': '#E2F2E9',
+        'on-offline-ready-container': '#103D27',
+        'light-primary': '#15333C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4A53',
+        'light-on-primary-container': '#9AB9C3',
+        'light-secondary': '#835400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFB957',
+        'light-on-secondary-container': '#734A00',
+        'light-tertiary': '#442915',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5D3F29',
+        'light-on-tertiary-container': '#D5AB8F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#E9E8E5',
+        'light-surface-container-highest': '#E3E2DF',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DEE3E6',
+        'light-on-surface-variant': '#42484A',
+        'light-outline': '#72787B',
+        'light-outline-variant': '#C1C7CA',
+        'light-inverse-surface': '#2F312F',
+        'light-inverse-on-surface': '#F2F1EE',
+        'light-inverse-primary': '#ADCBD6',
+        'dark-primary': '#ADCBD6',
+        'dark-on-primary': '#16343D',
+        'dark-primary-container': '#2D4A53',
+        'dark-on-primary-container': '#9AB9C3',
+        'dark-secondary': '#FFB957',
+        'dark-on-secondary': '#452B00',
+        'dark-secondary-container': '#9E6600',
+        'dark-on-secondary-container': '#FFF7F1',
+        'dark-tertiary': '#E9BEA1',
+        'dark-on-tertiary': '#452A16',
+        'dark-tertiary-container': '#5D3F29',
+        'dark-on-tertiary-container': '#D5AB8F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E3E2DF',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383938',
+        'dark-surface-container-lowest': '#0D0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A29',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E3E2DF',
+        'dark-surface-variant': '#42484A',
+        'dark-on-surface-variant': '#C1C7CA',
+        'dark-outline': '#8B9294',
+        'dark-outline-variant': '#42484A',
+        'dark-inverse-surface': '#E3E2DF',
+        'dark-inverse-on-surface': '#2F312F',
+        'dark-inverse-primary': '#46636C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Recursive:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface pb-section">
+    <!-- Top App Header (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pin_drop</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-light-on-surface leading-none" data-design-text-token="headline-sm">NearNest</span>
+          <span class="font-label text-label-sm text-offline-ready flex items-center gap-gutter-xs" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[12px]" aria-hidden="true">offline_pin</span>
+            Offline ready
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Landlord</span>
+        </button>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">
+          <span data-design-text-token="label-md">+ List</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg pb-gutter-xl">
+      <!-- Page Title -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">Pin a rental house</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Save house details and GPS coordinates offline. Listings sync automatically when you reconnect.
+        </p>
+      </section>
+
+      <!-- Offline GPS Pin Dropper -->
+      <section aria-label="Drop house GPS pin" class="rounded bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+        <div id="pin-canvas-mobile" class="relative h-44 bg-light-surface-container-low cursor-crosshair">
+          <svg viewBox="0 0 360 176" class="w-full h-full" role="img" aria-label="Tap to place house pin on offline grid">
+            <rect x="0" y="0" width="360" height="176" class="fill-light-surface-container-low"></rect>
+            <g class="stroke-light-outline-variant" stroke-width="2" fill="none">
+              <line x1="0" y1="60" x2="360" y2="60"></line>
+              <line x1="0" y1="120" x2="360" y2="120"></line>
+              <line x1="110" y1="0" x2="110" y2="176"></line>
+              <line x1="240" y1="0" x2="240" y2="176"></line>
+            </g>
+            <g id="dropped-pin-mobile" transform="translate(180, 88)">
+              <circle r="18" class="fill-light-secondary opacity-20"></circle>
+              <circle r="7" class="fill-light-secondary stroke-light-on-secondary" stroke-width="2"></circle>
+            </g>
+          </svg>
+          <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+            Tap map to adjust pin
+          </span>
+        </div>
+
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-sm border-t border-light-outline-variant">
+          <div class="flex flex-col">
+            <span id="pin-coords-mobile" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">37.7758° N, 122.4188° W</span>
+            <span class="font-mono text-mono-sm text-offline-ready tabular-nums" data-design-text-token="mono-sm">GPS Lock ±3m · Oakridge North</span>
+          </div>
+          <button id="capture-gps-mobile" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">my_location</span>
+            <span data-design-text-token="label-sm">Use GPS</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- House Details Form -->
+      <form id="landlord-form-mobile" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="house-title-mobile" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">House name</label>
+          <input id="house-title-mobile" type="text" value="Alder Grove Studio" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="house-rent-mobile" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Monthly rent ($)</label>
+            <input id="house-rent-mobile" type="text" value="1,350" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="house-beds-mobile" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Bedrooms</label>
+            <select id="house-beds-mobile" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option>1 bed · 1 bath</option>
+              <option selected>2 bed · 1 bath</option>
+              <option>3 bed · 2 bath</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="house-notes-mobile" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Offline arrival notes</label>
+          <input id="house-notes-mobile" type="text" value="Side gate on Alder St, solar backup" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+          <span data-design-text-token="label-lg">Save house offline</span>
+        </button>
+      </form>
+
+      <!-- Locally Queued Listings -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Saved locally (sync queue)</h2>
+          <span id="queue-count-mobile" class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">1 queued</span>
+        </div>
+
+        <div id="queue-list-mobile" class="flex flex-col gap-gutter-sm">
+          <article class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Birchwood Annex · $1,280/mo</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">37.7741° N, 122.4215° W</span>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Queued</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Shell Parity, Landlord Active) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-20 bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+      <a href="#listings" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Houses</span>
+      </a>
+      <a href="#map" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Tracker</span>
+      </a>
+      <a href="#packs" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download_for_offline</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Area packs</span>
+      </a>
+      <a href="#landlord" class="flex flex-col items-center gap-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_location_alt</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Landlord</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('landlord-form-mobile');
+      const list = document.getElementById('queue-list-mobile');
+      const countEl = document.getElementById('queue-count-mobile');
+      const coordsEl = document.getElementById('pin-coords-mobile');
+      let queued = 1;
+
+      const pinCanvas = document.getElementById('pin-canvas-mobile');
+      const pinMarker = document.getElementById('dropped-pin-mobile');
+      if (pinCanvas && pinMarker) {
+        pinCanvas.addEventListener('click', function (e) {
+          const rect = pinCanvas.getBoundingClientRect();
+          const x = Math.round(((e.clientX - rect.left) / rect.width) * 360);
+          const y = Math.round(((e.clientY - rect.top) / rect.height) * 176);
+          pinMarker.setAttribute('transform', 'translate(' + x + ', ' + y + ')');
+          const lat = (37.77 + (176 - y) * 0.0001).toFixed(4);
+          const lon = (122.42 - (x - 180) * 0.0001).toFixed(4);
+          coordsEl.textContent = lat + '° N, ' + lon + '° W';
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const title = document.getElementById('house-title-mobile').value || 'Untitled House';
+          const rent = document.getElementById('house-rent-mobile').value || '1,200';
+          const item = document.createElement('article');
+          item.className = 'rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md';
+          item.innerHTML = '<div class="flex flex-col gap-gutter-xs min-w-0">' +
+            '<span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">' + title + ' · $' + rent + '/mo</span>' +
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + coordsEl.textContent + '</span>' +
+            '</div>' +
+            '<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Queued</span>';
+          list.prepend(item);
+          queued += 1;
+          countEl.textContent = queued + ' queued';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
