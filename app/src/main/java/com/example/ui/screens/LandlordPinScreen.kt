@@ -32,6 +32,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ArrowDropDown
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.MyLocation
@@ -39,6 +40,7 @@ import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -77,18 +79,22 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.ai.LandlordDraftUiState
 import com.example.data.GpsReading
 import com.example.data.HouseEntity
 import com.example.data.NearNestRepository
 import com.example.data.OfflineGpsHelper
 import com.example.ui.LandlordFormState
 import com.example.ui.NearNestUiState
+import com.example.ui.components.AiErrorNotice
 import com.example.ui.theme.NearNestTheme
 import kotlinx.coroutines.launch
 
 @Composable
 fun LandlordPinScreen(
     uiState: NearNestUiState,
+    draftState: LandlordDraftUiState,
+    onDraftNotesWithAi: () -> Unit,
     onPinPositionChanged: (Float, Float) -> Unit,
     onGpsCaptured: (GpsReading) -> Unit,
     onTitleChange: (String) -> Unit,
@@ -197,6 +203,8 @@ fun LandlordPinScreen(
                         }
                         HouseDetailsFormCard(
                             form = uiState.landlordForm,
+                            draftState = draftState,
+                            onDraftNotesWithAi = onDraftNotesWithAi,
                             onTitleChange = onTitleChange,
                             onRentChange = onRentChange,
                             onBedroomsChange = onBedroomsChange,
@@ -214,6 +222,8 @@ fun LandlordPinScreen(
                     )
                     HouseDetailsFormCard(
                         form = uiState.landlordForm,
+                        draftState = draftState,
+                        onDraftNotesWithAi = onDraftNotesWithAi,
                         onTitleChange = onTitleChange,
                         onRentChange = onRentChange,
                         onBedroomsChange = onBedroomsChange,
@@ -495,6 +505,8 @@ private fun PinDropperCard(
 @Composable
 private fun HouseDetailsFormCard(
     form: LandlordFormState,
+    draftState: LandlordDraftUiState,
+    onDraftNotesWithAi: () -> Unit,
     onTitleChange: (String) -> Unit,
     onRentChange: (String) -> Unit,
     onBedroomsChange: (String) -> Unit,
@@ -620,18 +632,77 @@ private fun HouseDetailsFormCard(
                 }
             }
 
-            // Offline arrival notes
-            EditorialFormField(
-                label = stringResource(R.string.landlord_label_notes),
-                value = form.arrivalNotes,
-                onValueChange = onNotesChange,
-                placeholder = "Gate code, landmark, parking...",
-                keyboardOptions = KeyboardOptions(
-                    capitalization = KeyboardCapitalization.Sentences,
-                    imeAction = ImeAction.Done
-                ),
-                testTag = "landlord_notes_input"
-            )
+            // Offline arrival notes with Gemini Draft helper
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = stringResource(R.string.landlord_label_notes),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    val isDrafting = draftState is LandlordDraftUiState.Loading
+                    Surface(
+                        onClick = onDraftNotesWithAi,
+                        enabled = !isDrafting,
+                        shape = RoundedCornerShape(4.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        modifier = Modifier.testTag("landlord_draft_ai_button")
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            if (isDrafting) {
+                                CircularProgressIndicator(
+                                    strokeWidth = 1.8.dp,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(12.dp)
+                                )
+                            } else {
+                                Icon(
+                                    imageVector = Icons.Outlined.AutoAwesome,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.secondary,
+                                    modifier = Modifier.size(13.dp)
+                                )
+                            }
+                            Text(
+                                text = stringResource(
+                                    if (isDrafting) R.string.ai_draft_notes_loading
+                                    else R.string.ai_draft_notes_cta
+                                ),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
+                }
+
+                EditorialFormField(
+                    label = "",
+                    value = form.arrivalNotes,
+                    onValueChange = onNotesChange,
+                    placeholder = "Gate code, landmark, parking...",
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.Sentences,
+                        imeAction = ImeAction.Done
+                    ),
+                    testTag = "landlord_notes_input"
+                )
+
+                if (draftState is LandlordDraftUiState.Error) {
+                    AiErrorNotice(
+                        message = draftState.message,
+                        onRetry = onDraftNotesWithAi
+                    )
+                }
+            }
 
             Spacer(modifier = Modifier.height(2.dp))
 
@@ -687,11 +758,13 @@ private fun EditorialFormField(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurface
-        )
+        if (label.isNotEmpty()) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
         Box(
             modifier = Modifier
                 .fillMaxWidth()

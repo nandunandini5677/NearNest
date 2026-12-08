@@ -8,17 +8,22 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -32,6 +37,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.R
+import com.example.ai.HouseBriefUiState
+import com.example.ai.NearNestAiViewModel
+import com.example.data.NearNestRepository
+import com.example.ui.components.NearNestAiConciergeSheetContent
 import com.example.ui.components.NearNestBottomBar
 import com.example.ui.components.NearNestNavigationRail
 import com.example.ui.components.NearNestRoutes
@@ -45,11 +54,19 @@ import com.example.ui.screens.OfflineAreaPacksScreen
 import com.example.ui.screens.OfflineMapScreen
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NearNestApp(
-    viewModel: NearNestViewModel = viewModel()
+    viewModel: NearNestViewModel = viewModel(),
+    aiViewModel: NearNestAiViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val aiChatState by aiViewModel.chatState.collectAsStateWithLifecycle()
+    val houseBriefs by aiViewModel.houseBriefs.collectAsStateWithLifecycle()
+    val landlordDraftState by aiViewModel.landlordDraftState.collectAsStateWithLifecycle()
+
+    var showAiConciergeSheet by remember { mutableStateOf(false) }
+
     val navController = rememberNavController()
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -202,7 +219,8 @@ fun NearNestApp(
                                 onOpenLandlordPin = {
                                     viewModel.setRole(UserRole.LANDLORD)
                                     navigateToTopLevel(TopLevelDestination.LANDLORD)
-                                }
+                                },
+                                onOpenAiConcierge = { showAiConciergeSheet = true }
                             )
                         }
 
@@ -217,6 +235,8 @@ fun NearNestApp(
                             if (target != null) {
                                 HouseDetailScreen(
                                     house = target,
+                                    briefState = houseBriefs[target.id] ?: HouseBriefUiState.Idle,
+                                    onGenerateBrief = { aiViewModel.generateHouseBrief(target) },
                                     onTrackOfflineClick = {
                                         viewModel.selectTrackedHouse(target.id)
                                         navigateToTopLevel(TopLevelDestination.TRACKER)
@@ -260,12 +280,28 @@ fun NearNestApp(
                         composable(NearNestRoutes.ROUTE_LANDLORD) {
                             LandlordPinScreen(
                                 uiState = uiState,
+                                draftState = landlordDraftState,
+                                onDraftNotesWithAi = {
+                                    val form = uiState.landlordForm
+                                    aiViewModel.draftLandlordArrivalNotes(
+                                        title = form.title,
+                                        rent = form.rentText,
+                                        bedrooms = form.bedroomOption,
+                                        areaName = form.areaName,
+                                        coords = NearNestRepository.formatCoords(form.latitude, form.longitude),
+                                        existingNotes = form.arrivalNotes,
+                                        onNotesUpdated = viewModel::updateLandlordNotes
+                                    )
+                                },
                                 onPinPositionChanged = viewModel::updateLandlordPinOnGrid,
                                 onGpsCaptured = viewModel::applyLandlordGpsReading,
                                 onTitleChange = viewModel::updateLandlordTitle,
                                 onRentChange = viewModel::updateLandlordRent,
                                 onBedroomsChange = viewModel::updateLandlordBedrooms,
-                                onNotesChange = viewModel::updateLandlordNotes,
+                                onNotesChange = { notes ->
+                                    aiViewModel.clearLandlordDraftError()
+                                    viewModel.updateLandlordNotes(notes)
+                                },
                                 onSaveHouseOffline = {
                                     viewModel.saveLandlordHouseOffline { saved ->
                                         showMessage(
@@ -290,6 +326,25 @@ fun NearNestApp(
                     }
                 }
             }
+        }
+    }
+
+    if (showAiConciergeSheet) {
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(
+            onDismissRequest = { showAiConciergeSheet = false },
+            sheetState = sheetState,
+            containerColor = MaterialTheme.colorScheme.surface,
+            shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
+        ) {
+            NearNestAiConciergeSheetContent(
+                chatState = aiChatState,
+                cachedHouseCount = uiState.allCachedHouses.size,
+                onSendPrompt = { prompt ->
+                    aiViewModel.sendChatMessage(prompt, uiState.allCachedHouses)
+                },
+                onClearChat = aiViewModel::clearChat
+            )
         }
     }
 }

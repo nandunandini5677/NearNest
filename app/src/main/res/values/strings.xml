@@ -121,4 +121,32 @@
     <string name="cd_house_photo">%1$s exterior</string>
     <string name="cd_offline_map">Interactive offline street map with house pins and walking route</string>
     <string name="cd_pin_dropper">Interactive grid to tap or drag house GPS pin</string>
+    <string name="cd_send_ai_prompt">Send question to NearNest AI</string>
+
+    <!-- Gemini AI Features -->
+    <string name="ai_concierge_banner_title">Ask NearNest AI</string>
+    <string name="ai_concierge_banner_subtitle">Compare cached rentals, off-grid utilities, and walking pins</string>
+    <string name="ai_concierge_cta">Ask AI</string>
+    <string name="ai_concierge_title">NearNest AI Guide</string>
+    <string name="ai_concierge_grounded">Gemini · Grounded in %1$d cached houses</string>
+    <string name="ai_concierge_intro">Ask anything about your cached houses, compare monthly rents, or get help preparing for an in-person walkthrough.</string>
+    <string name="ai_quick_prompt_compare">Compare all cached houses by rent and walking distance</string>
+    <string name="ai_quick_prompt_offgrid">Which cached house is best for off-grid solar &amp; quiet work?</string>
+    <string name="ai_quick_prompt_budget">Recommend the best value 2-bedroom rental right now</string>
+    <string name="ai_chat_input_placeholder">Ask about cached houses, areas, or rent...</string>
+    <string name="ai_thinking_label">Gemini is reviewing cached houses…</string>
+    <string name="ai_clear_chat">Clear</string>
+    <string name="ai_retry">Retry</string>
+    <string name="ai_brief_heading">AI Inspection Brief</string>
+    <string name="ai_brief_idle_copy">Generate a tailored walkthrough checklist, suitability overview, and ready-to-send landlord SMS using Gemini.</string>
+    <string name="ai_brief_generate_cta">Generate AI brief</string>
+    <string name="ai_brief_loading">Building walkthrough brief with Gemini…</string>
+    <string name="ai_brief_checklist_label">On-site walkthrough checklist</string>
+    <string name="ai_brief_sms_label">Suggested SMS inquiry</string>
+    <string name="ai_brief_copy_sms">Copy SMS</string>
+    <string name="ai_brief_send_sms">Send SMS</string>
+    <string name="ai_brief_sms_copied">SMS draft copied</string>
+    <string name="ai_brief_refresh">Regenerate</string>
+    <string name="ai_draft_notes_cta">Draft with AI</string>
+    <string name="ai_draft_notes_loading">Drafting…</string>
 </resources>

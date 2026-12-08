@@ -65,7 +65,9 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.ai.HouseBriefUiState
 import com.example.data.HouseEntity
+import com.example.ui.components.HouseAiBriefCard
 import com.example.ui.components.OfflineReadyBadge
 import com.example.ui.theme.NearNestTheme
 
@@ -161,6 +163,8 @@ fun HouseDetailHeader(
 @Composable
 fun HouseDetailScreen(
     house: HouseEntity,
+    briefState: HouseBriefUiState,
+    onGenerateBrief: () -> Unit,
     onTrackOfflineClick: () -> Unit,
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier
@@ -169,6 +173,17 @@ fun HouseDetailScreen(
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     val copiedMessage = stringResource(R.string.contact_copied_toast)
+    val smsCopiedMessage = stringResource(R.string.ai_brief_sms_copied)
+
+    val onCopySms: (String) -> Unit = { sms ->
+        clipboard.setText(AnnotatedString(sms))
+        onShowMessage(smsCopiedMessage)
+    }
+    val onSendSms: (String) -> Unit = { sms ->
+        val smsIntent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:${house.landlordPhone}"))
+        smsIntent.putExtra("sms_body", sms)
+        runCatching { context.startActivity(smsIntent) }
+    }
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val isWide = maxWidth >= 800.dp
@@ -201,6 +216,12 @@ fun HouseDetailScreen(
                             HeroPhotoCard(house = house, heightDp = 300)
                             TitlePriceSection(house = house)
                             CachedDetailsCard(house = house)
+                            HouseAiBriefCard(
+                                briefState = briefState,
+                                onGenerateBrief = onGenerateBrief,
+                                onCopySms = onCopySms,
+                                onSendSms = onSendSms
+                            )
                         }
                         Column(
                             modifier = Modifier.weight(0.9f),
@@ -218,6 +239,12 @@ fun HouseDetailScreen(
                     TitlePriceSection(house = house)
                     OfflineGpsPinCard(house = house, onTrackOfflineClick = onTrackOfflineClick)
                     CachedDetailsCard(house = house)
+                    HouseAiBriefCard(
+                        briefState = briefState,
+                        onGenerateBrief = onGenerateBrief,
+                        onCopySms = onCopySms,
+                        onSendSms = onSendSms
+                    )
                     LandlordContactCard(
                         house = house,
                         onCallSmsClick = { showContactDialog = true }

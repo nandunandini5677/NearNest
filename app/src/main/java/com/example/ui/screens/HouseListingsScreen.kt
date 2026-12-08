@@ -70,6 +70,7 @@ import com.example.data.HouseEntity
 import com.example.ui.HouseSortOption
 import com.example.ui.NearNestUiState
 import com.example.ui.UserRole
+import com.example.ui.components.NearNestAiConciergeBanner
 import com.example.ui.components.NearNestSearchBar
 import com.example.ui.components.OfflineReadyBadge
 import com.example.ui.theme.NearNestTheme
@@ -87,6 +88,7 @@ fun HouseListingsScreen(
     onOpenTracker: () -> Unit,
     onOpenHouseDetail: (String) -> Unit,
     onOpenLandlordPin: () -> Unit,
+    onOpenAiConcierge: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showFilterSheet by remember { mutableStateOf(false) }
@@ -153,6 +155,11 @@ fun HouseListingsScreen(
                         onClick = onOpenTracker
                     )
                 }
+            }
+
+            // Gemini AI Rental Concierge Entry
+            item(key = "ai_concierge_banner") {
+                NearNestAiConciergeBanner(onOpenConcierge = onOpenAiConcierge)
             }
 
             // Section Heading + Count
